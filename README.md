@@ -1,49 +1,30 @@
 # Java Concurrency Visual Lab
 
-**UML-first, test-driven Java concurrency experiments | NYONGA ACADEMY**
+**UML FIRST → TDD RED/GREEN → IntelliJ DEBUG → REFACTOR**  
+*NYONGA ACADEMY | public learning workshop*
 
-> **Public preview — work in progress.** This is an independent learning laboratory, **not** a production-ready synchronization library.
+> **Public preview / Work in progress.** This is an independent educational repository, not a production synchronization framework.
 
-## Engineering approach
+## Browse the workshop
 
-**PlantUML → RED → IntelliJ DEBUG → GREEN → REFACTOR → regression tests**
+The **[`workshop` branch](../../tree/workshop)** contains the first standalone Java 21 example, JUnit 5 tests, a PlantUML diagram, and a GitHub Actions workflow.
 
-We study thread interleavings, atomicity, lock ownership, synchronization, and the Java Memory Model through small, executable examples.
+The `main` branch is a minimal public landing page. **Runnable Java examples are currently in `workshop`, not `main`.**
 
-## First public exercise
+## Our method
 
-The `AdmissionGate` example shows:
-- in-process admission control with `ReentrantLock`;
-- idempotent permit closure with `AtomicBoolean.compareAndSet`;
-- coordination between permit release and a bounded drain using `Condition`;
-- JUnit 5 tests for concurrent permit closure, closure, and timeout.
+PlantUML sequence diagrams → reproduce a defect → JUnit RED → inspect the thread stacks in IntelliJ → GREEN → refactor → document the invariant.
 
-This **standalone example** was independently prepared for the public workshop. It is *not* a direct copy of the larger private application or the full local laboratory.
-
-## Running locally
-
-Requirements: **Java 21** and **Maven 3.9+**.
-
-```bash
-mvn clean test
-```
-
-See `src/test/java/org/nyonga/academy/concurrency/AdmissionGateTest.java` and `docs/blueprints/01-admission-gate.puml`.
-
-## Learning milestones and roadmap
-
-The separately maintained local laboratory has reported **10 passing JUnit tests** covering deterministic races, CAS, lock contention, admission/closure ordering, and successful condition draining. Those ten tests **have not been migrated to this public repository**. The public repository contains only the exercises visible in its own source tree, which must be independently tested.
-
-Next: controlled RED demonstrations, timeout and interruption edge cases, debugger walkthroughs, JCStress, and AQS. Read [the roadmap](docs/ROADMAP.md).
+Our separate local experimental workspace reported **10 passing JUnit tests** as of 2 December 2026; these original tests have **not** been imported in full. Public test counts should be read from the `workshop` branch and its CI results.
 
 ## Scope
 
-This is an **in-process** concurrency model. It does not coordinate independent JVMs, guarantee external message delivery, or replace persistent transactions.
+Educational, **single-JVM** concurrency only. The repository does not provide a production-ready library or distributed locking guarantees. Future topics include JCStress, AbstractQueuedSynchronizer, interruption, and bounded drain deadlines.
 
 ## Français
 
-Laboratoire pédagogique Java sur la concurrence : **UML d'abord**, scénarios **JUnit RED/GREEN**, observations du débogueur IntelliJ (Threads, Frames, logpoints), puis refactoring. La publication est progressive et distincte des projets applicatifs privés.
+Laboratoire pédagogique de concurrence Java : diagrammes UML, tests JUnit, débogage des threads, lecture des piles d'appels, puis refactoring.
 
 ## License
 
-No license has been selected yet. Public visibility does not itself grant redistribution rights.
+No license chosen yet. Public visibility alone does not grant reuse rights.
