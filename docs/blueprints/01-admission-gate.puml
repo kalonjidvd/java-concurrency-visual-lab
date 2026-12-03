@@ -1,0 +1,44 @@
+@startuml
+title AdmissionGate — bounded drain with Condition (teaching example)
+skinparam shadowing false
+autonumber
+actor "JUnit thread" as Test
+participant "AdmissionGate" as Gate
+participant "ReentrantLock" as Lock
+participant "Condition allDrained" as Condition
+participant "Permit" as Permit
+
+Test -> Gate : tryAdmit()
+Gate -> Lock : lock()
+Gate -> Gate : inFlightCount++
+Gate -> Lock : unlock()
+Gate --> Test : Permit
+Test -> Gate : closeAndAwaitDrain(timeout)
+Gate -> Lock : lockInterruptibly()
+Gate -> Gate : admissionsOpen = false
+alt inFlightCount > 0
+  Gate -> Condition : awaitNanos(remaining)
+  note over Gate,Condition
+    Releases admissionLock while waiting.
+    Reacquires before returning.
+  end note
+  Test -> Permit : close() (via another thread)
+  Permit -> Gate : releasePermit()
+  Gate -> Lock : lock()
+  Gate -> Gate : inFlightCount--
+  Gate -> Condition : signalAll() when count = 0
+  Gate -> Lock : unlock()
+  alt permit released before timeout
+    Condition --> Gate : awakened; lock reacquired
+    Gate -> Gate : recheck inFlightCount == 0
+    Gate --> Test : DRAINED
+  else timeout; permit still active
+    Condition --> Gate : remaining <= 0; lock reacquired
+    Gate -> Gate : inFlightCount > 0
+    Gate --> Test : TIMED_OUT
+  end
+else no active permit
+  Gate --> Test : DRAINED
+end
+Gate -> Lock : unlock() (finally)
+@enduml
