@@ -1,0 +1,16 @@
+/target/
+.idea/
+*.iml
+*.class
+*.log
+*.jfr
+/out/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+/data/
+*.mv.db
+.DS_Store
+Thumbs.db
